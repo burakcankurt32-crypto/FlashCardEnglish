@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>WordFlip – English Vocabulary Flashcards</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ══════ HEADER ══════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-emoji">🎴</span>
+        <span class="logo-text">WordFlip</span>
+      </div>
+      <div class="header-right">
+        <div class="stat-chip">
+          <span class="stat-icon">⭐</span>
+          <span id="learnedNum">0</span>
+          <span class="stat-label">learned</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-icon">📚</span>
+          <span id="totalNum">0</span>
+          <span class="stat-label">total</span>
+        </div>
+        <button class="icon-btn" id="statsBtn" title="View stats" aria-label="View statistics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </button>
+        <button class="icon-btn danger" id="resetBtn" title="Reset all progress" aria-label="Reset progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════ CATEGORY BAR ══════ -->
+  <div class="categories-bar">
+    <div class="categories-scroll" id="categoriesContainer">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <!-- ══════ MAIN ══════ -->
+  <main class="main" id="appMain">
+
+    <!-- Loading -->
+    <div class="loading-state" id="loadingState">
+      <div class="loading-ring"></div>
+      <p class="loading-text">Loading vocabulary…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-state hidden" id="errorState">
+      <div class="state-icon">⚠️</div>
+      <h2>Could not load words.json</h2>
+      <p>Make sure <code>words.json</code> is in the same folder and you're running a local server (e.g. <code>npx serve .</code>).</p>
+    </div>
+
+    <!-- Empty category -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="state-icon">🎉</div>
+      <h2>All done!</h2>
+      <p>You've reviewed every card in this set.<br>Shuffle or pick another category.</p>
+      <button class="btn-primary" id="restartBtn">Start Over</button>
+    </div>
+
+    <!-- ── CARD DECK ── -->
+    <div class="deck-wrapper hidden" id="deckWrapper">
+
+      <!-- Progress bar -->
+      <div class="progress-bar-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">Card 1 / 20</span>
+          <span id="progressPercent">0% learned</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Scene -->
+      <div class="card-scene" id="cardScene">
+        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard — click to flip">
+
+          <!-- ── FRONT ── -->
+          <div class="card-face card-front">
+            <div class="card-img-wrap">
+              <img class="card-img" id="cardImg" src="" alt="Guess the word" loading="lazy">
+              <div class="card-img-placeholder" id="imgPlaceholder">
+                <span class="placeholder-icon" id="placeholderIcon">?</span>
+              </div>
+            </div>
+            <div class="card-front-meta">
+              <span class="card-num" id="cardNum">#1</span>
+              <span class="cat-badge" id="cardCatFront">—</span>
+            </div>
+            <div class="flip-hint">
+              <span class="flip-hint-pulse"></span>
+              Tap to reveal
+            </div>
+            <div class="learned-ribbon hidden" id="learnedRibbon">✓ Learned</div>
+          </div>
+
+          <!-- ── BACK ── -->
+          <div class="card-face card-back">
+            <div class="card-back-content">
+              <span class="cat-badge back-badge" id="cardCatBack">—</span>
+
+              <div class="word-block">
+                <h1 class="word-main" id="wordMain">—</h1>
+                <div class="word-translation">
+                  <span class="flag">🇹🇷</span>
+                  <span id="wordTranslation">—</span>
+                </div>
+              </div>
+
+              <div class="card-divider"></div>
+
+              <div class="examples-block">
+                <span class="examples-label">Example sentences</span>
+                <p class="example" id="example1">—</p>
+                <p class="example" id="example2">—</p>
+              </div>
+
+              <button class="btn-learn" id="learnedBtn">
+                <span id="learnedBtnIcon">★</span>
+                <span id="learnedBtnText">Mark as Learned</span>
+              </button>
+            </div>
+          </div>
+
+        </div><!-- end flashcard -->
+      </div><!-- end card-scene -->
+
+      <!-- ── CONTROLS ── -->
+      <div class="controls">
+        <button class="ctrl-btn prev-btn" id="prevBtn" aria-label="Previous card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Prev</span>
+        </button>
+
+        <button class="ctrl-btn flip-btn" id="flipBtn" aria-label="Flip card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>
+          <span>Flip</span>
+        </button>
+
+        <button class="ctrl-btn next-btn" id="nextBtn" aria-label="Next card">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- ── EXTRA CONTROLS ── -->
+      <div class="extra-controls">
+        <button class="extra-btn" id="shuffleBtn" aria-pressed="false">
+          <span>🔀</span> <span id="shuffleLabel">Shuffle</span>
+        </button>
+        <button class="extra-btn" id="randomBtn">
+          <span>🎲</span> Random
+        </button>
+        <button class="extra-btn" id="reviewLearnedBtn">
+          <span>⭐</span> Review Learned
+        </button>
+        <button class="extra-btn" id="skipLearnedBtn" aria-pressed="false">
+          <span>⏩</span> <span id="skipLabel">Skip Learned</span>
+        </button>
+      </div>
+
+      <!-- Keyboard hint -->
+      <div class="kbd-hint" id="kbdHint">
+        <span><kbd>←</kbd><kbd>→</kbd> navigate</span>
+        <span><kbd>Space</kbd> flip</span>
+        <span><kbd>L</kbd> mark learned</span>
+      </div>
+
+    </div><!-- end deck-wrapper -->
+  </main>
+
+  <!-- ══════ STATS MODAL ══════ -->
+  <div class="modal-backdrop hidden" id="statsModal" role="dialog" aria-modal="true" aria-label="Progress statistics">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Your Progress</h2>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="statsBody">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ TOAST ══════ -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

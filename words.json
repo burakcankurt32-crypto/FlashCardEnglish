@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "word": "dog",
+    "turkish": "köpek",
+    "category": "animals",
+    "imageSearch": "dog",
+    "examples": [
+      "I walk my dog every morning.",
+      "The dog is sleeping on the sofa."
+    ]
+  },
+  {
+    "id": 2,
+    "word": "book",
+    "turkish": "kitap",
+    "category": "education",
+    "imageSearch": "book",
+    "examples": [
+      "She reads a book every week.",
+      "This book is very interesting."
+    ]
+  },
+  {
+    "id": 3,
+    "word": "flower",
+    "turkish": "çiçek",
+    "category": "nature",
+    "imageSearch": "flower",
+    "examples": [
+      "She picked a flower from the garden.",
+      "The flowers bloom every spring."
+    ]
+  },
+  {
+    "id": 4,
+    "word": "car",
+    "turkish": "araba",
+    "category": "technology",
+    "imageSearch": "car",
+    "examples": [
+      "She drives her car to work every day.",
+      "The car is parked outside."
+    ]
+  },
+  {
+    "id": 5,
+    "word": "water",
+    "turkish": "su",
+    "category": "nature",
+    "imageSearch": "water",
+    "examples": [
+      "Drink plenty of water every day.",
+      "The water in this lake is very clean."
+    ]
+  },
+  {
+    "id": 6,
+    "word": "house",
+    "turkish": "ev",
+    "category": "home",
+    "imageSearch": "house",
+    "examples": [
+      "She bought a new house last year.",
+      "Our house has three bedrooms."
+    ]
+  },
+  {
+    "id": 7,
+    "word": "friend",
+    "turkish": "arkadaş",
+    "category": "people",
+    "imageSearch": "friends",
+    "examples": [
+      "She is my best friend.",
+      "Make new friends wherever you go."
+    ]
+  },
+  {
+    "id": 8,
+    "word": "food",
+    "turkish": "yiyecek",
+    "category": "food",
+    "imageSearch": "food",
+    "examples": [
+      "The food at that restaurant is amazing.",
+      "She cooked food for twenty people."
+    ]
+  },
+  {
+    "id": 9,
+    "word": "music",
+    "turkish": "müzik",
+    "category": "education",
+    "imageSearch": "music",
+    "examples": [
+      "She listens to music while cooking.",
+      "Music is a universal language."
+    ]
+  },
+  {
+    "id": 10,
+    "word": "mountain",
+    "turkish": "dağ",
+    "category": "nature",
+    "imageSearch": "mountain",
+    "examples": [
+      "They hiked up the mountain at dawn.",
+      "The mountain peak was covered in snow."
+    ]
+  },
+  {
+    "id": 11,
+    "word": "city",
+    "turkish": "şehir",
+    "category": "places",
+    "imageSearch": "city",
+    "examples": [
+      "She loves living in the city.",
+      "The city never sleeps."
+    ]
+  },
+  {
+    "id": 12,
+    "word": "sun",
+    "turkish": "güneş",
+    "category": "nature",
+    "imageSearch": "sun",
+    "examples": [
+      "The sun rises in the east.",
+      "She loves sitting in the warm sun."
+    ]
+  },
+  {
+    "id": 13,
+    "word": "mother",
+    "turkish": "anne",
+    "category": "people",
+    "imageSearch": "mother",
+    "examples": [
+      "My mother makes the best food.",
+      "She is a loving and caring mother."
+    ]
+  },
+  {
+    "id": 14,
+    "word": "school",
+    "turkish": "okul",
+    "category": "education",
+    "imageSearch": "school",
+    "examples": [
+      "She loves going to school.",
+      "School starts in September."
+    ]
+  },
+  {
+    "id": 15,
+    "word": "heart",
+    "turkish": "kalp",
+    "category": "body",
+    "imageSearch": "heart",
+    "examples": [
+      "Exercise strengthens your heart.",
+      "She speaks straight from the heart."
+    ]
+  },
+  {
+    "id": 16,
+    "word": "money",
+    "turkish": "para",
+    "category": "work",
+    "imageSearch": "money",
+    "examples": [
+      "She saves her money wisely.",
+      "Money cannot buy happiness."
+    ]
+  },
+  {
+    "id": 17,
+    "word": "happy",
+    "turkish": "mutlu",
+    "category": "feelings",
+    "imageSearch": "happy",
+    "examples": [
+      "She is always happy in the morning.",
+      "I am happy to help you."
+    ]
+  },
+  {
+    "id": 18,
+    "word": "computer",
+    "turkish": "bilgisayar",
+    "category": "technology",
+    "imageSearch": "computer",
+    "examples": [
+      "She works on her computer all day.",
+      "I use a computer to write emails."
+    ]
+  },
+  {
+    "id": 19,
+    "word": "tree",
+    "turkish": "ağaç",
+    "category": "nature",
+    "imageSearch": "tree",
+    "examples": [
+      "The tree in our garden is very old.",
+      "Birds build nests in that tree."
+    ]
+  },
+  {
+    "id": 20,
+    "word": "dream",
+    "turkish": "rüya / hayal",
+    "category": "feelings",
+    "imageSearch": "dream",
+    "examples": [
+      "She had a wonderful dream last night.",
+      "Dream big and work hard every day."
+    ]
+  }
+]
